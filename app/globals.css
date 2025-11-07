@@ -1,0 +1,294 @@
+/**
+ * 전역 스타일 파일 (Global Styles)
+ *
+ * 역할:
+ * - 애플리케이션 전체에 적용되는 CSS 스타일을 정의합니다
+ * - Tailwind CSS의 기본 레이어를 import합니다
+ * - 커스텀 CSS 변수와 전역 스타일을 추가할 수 있습니다
+ *
+ * 사용 위치:
+ * - app/layout.tsx에서 import됩니다
+ * - 모든 페이지에 자동으로 적용됩니다
+ */
+
+/* ============================================
+   Tailwind CSS 기본 레이어 Import
+   ============================================ */
+
+/**
+ * @tailwind base
+ * - HTML 요소의 기본 스타일을 정규화합니다
+ * - 브라우저 간 일관된 스타일을 제공합니다
+ * - Tailwind의 프리플라이트(Preflight) 스타일 포함
+ */
+@tailwind base;
+
+/**
+ * @tailwind components
+ * - 재사용 가능한 컴포넌트 클래스를 생성합니다
+ * - 커스텀 컴포넌트 클래스를 정의할 수 있습니다
+ * - 예: .btn, .card 같은 클래스
+ */
+@tailwind components;
+
+/**
+ * @tailwind utilities
+ * - Tailwind의 유틸리티 클래스들을 생성합니다
+ * - 예: flex, p-4, text-center 등
+ * - 가장 자주 사용하는 레이어입니다
+ */
+@tailwind utilities;
+
+/* ============================================
+   CSS 변수 정의 (커스터마이징)
+   ============================================ */
+
+/**
+ * :root 선택자
+ * - 문서의 최상위 요소 (HTML)에 CSS 변수를 정의합니다
+ * - 전역적으로 사용 가능한 변수를 만듭니다
+ * - var(--변수명) 형태로 어디서든 사용 가능합니다
+ */
+:root {
+  /* 배경 색상 변수 */
+  --background: #ffffff;
+  /*
+    사용 예: background-color: var(--background);
+    흰색 배경을 의미합니다
+  */
+
+  /* 전경 색상 변수 (주로 텍스트 색상) */
+  --foreground: #171717;
+  /*
+    사용 예: color: var(--foreground);
+    거의 검은색에 가까운 진한 회색입니다
+  */
+}
+
+/**
+ * 다크 모드 색상 설정 (선택 사항)
+ *
+ * @media (prefers-color-scheme: dark)
+ * - 사용자의 시스템 설정이 다크 모드일 때 적용됩니다
+ * - 자동으로 다크 모드를 지원합니다
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* 다크 모드에서는 배경을 어둡게 */
+    --background: #0a0a0a;
+
+    /* 다크 모드에서는 텍스트를 밝게 */
+    --foreground: #ededed;
+  }
+}
+
+/* ============================================
+   기본 HTML 요소 스타일
+   ============================================ */
+
+/**
+ * body 태그 기본 스타일
+ *
+ * 설명:
+ * - 웹페이지의 전체 본문에 적용됩니다
+ * - CSS 변수를 사용하여 색상을 동적으로 적용합니다
+ */
+body {
+  /* CSS 변수를 사용한 색상 적용 */
+  color: var(--foreground);
+  background: var(--background);
+
+  /* 폰트 렌더링 최적화 */
+  font-family: Arial, Helvetica, sans-serif;
+  /*
+    기본 폰트 스택:
+    1. Arial: 대부분 시스템에 있는 깔끔한 산세리프 폰트
+    2. Helvetica: Arial이 없을 때의 대안
+    3. sans-serif: 위 폰트들이 없을 때 시스템 기본 산세리프 폰트
+  */
+
+  /* 부드러운 폰트 렌더링 (macOS, iOS) */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /*
+    antialiased: 텍스트를 부드럽게 렌더링
+    - 가독성이 향상됩니다
+    - 특히 작은 폰트 크기에서 효과적입니다
+  */
+}
+
+/* ============================================
+   커스텀 유틸리티 클래스 (선택 사항)
+   ============================================ */
+
+/**
+ * @layer utilities
+ * - Tailwind의 utilities 레이어에 커스텀 클래스를 추가합니다
+ * - 필요한 경우에만 추가하세요
+ */
+@layer utilities {
+  /**
+   * 텍스트 균형 맞추기 유틸리티
+   *
+   * 사용 예: <h1 className="text-balance">제목</h1>
+   * 효과: 텍스트 줄이 균형있게 분배됩니다
+   */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /**
+   * 스크롤바 숨기기 유틸리티
+   *
+   * 사용 예: <div className="scrollbar-hide">...</div>
+   * 효과: 스크롤은 가능하지만 스크롤바가 보이지 않습니다
+   */
+  .scrollbar-hide {
+    -ms-overflow-style: none; /* IE, Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+  }
+}
+
+/* ============================================
+   커스텀 컴포넌트 클래스 (선택 사항)
+   ============================================ */
+
+/**
+ * @layer components
+ * - 재사용 가능한 컴포넌트 스타일을 정의합니다
+ * - 여러 Tailwind 클래스를 하나의 클래스로 묶을 수 있습니다
+ */
+@layer components {
+  /**
+   * 기본 버튼 스타일
+   *
+   * 사용 예: <button className="btn-primary">클릭</button>
+   */
+  .btn-primary {
+    @apply px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg
+           hover:bg-indigo-700 transition-colors duration-200
+           focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2;
+    /*
+      @apply: Tailwind 클래스들을 조합하는 지시어
+      장점:
+      - 여러 유틸리티 클래스를 재사용 가능한 하나의 클래스로 묶습니다
+      - 코드 중복을 줄입니다
+      - 일관된 디자인을 유지합니다
+    */
+  }
+
+  /**
+   * 기본 입력 필드 스타일
+   *
+   * 사용 예: <input className="input-field" />
+   */
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg
+           focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent
+           transition-all duration-200;
+  }
+
+  /**
+   * 카드 컨테이너 스타일
+   *
+   * 사용 예: <div className="card">내용</div>
+   */
+  .card {
+    @apply bg-white rounded-xl shadow-lg p-6
+           hover:shadow-xl transition-shadow duration-300;
+  }
+}
+
+/* ============================================
+   접근성 향상 스타일
+   ============================================ */
+
+/**
+ * 포커스 아웃라인 개선
+ *
+ * 설명:
+ * - 키보드 탐색 시 현재 포커스된 요소를 명확히 표시합니다
+ * - 웹 접근성(WCAG) 기준을 충족합니다
+ */
+*:focus-visible {
+  outline: 2px solid #4f46e5; /* 인디고 색상 아웃라인 */
+  outline-offset: 2px; /* 아웃라인과 요소 사이 간격 */
+}
+
+/**
+ * 스크린 리더 전용 텍스트
+ *
+ * 사용 예: <span className="sr-only">스크린 리더용 설명</span>
+ * 효과: 시각적으로는 숨겨지지만 스크린 리더는 읽을 수 있습니다
+ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ============================================
+   애니메이션 설정 (선택 사항)
+   ============================================ */
+
+/**
+ * 부드러운 스크롤 동작
+ *
+ * 효과: 앵커 링크 클릭 시 부드럽게 스크롤됩니다
+ */
+html {
+  scroll-behavior: smooth;
+}
+
+/**
+ * 애니메이션 성능 최적화
+ *
+ * 설명:
+ * - transform과 opacity 사용 시 하드웨어 가속을 활성화합니다
+ * - 부드러운 애니메이션을 제공합니다
+ */
+* {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* ============================================
+   프린트 스타일 (선택 사항)
+   ============================================ */
+
+/**
+ * 프린트 시 최적화
+ *
+ * @media print
+ * - 페이지를 프린트할 때만 적용됩니다
+ * - 잉크를 절약하고 가독성을 높입니다
+ */
+@media print {
+  /* 배경 이미지와 색상 제거 */
+  * {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* 링크 URL 표시 */
+  a[href]:after {
+    content: " (" attr(href) ")";
+  }
+
+  /* 불필요한 요소 숨김 */
+  nav,
+  footer {
+    display: none;
+  }
+}
